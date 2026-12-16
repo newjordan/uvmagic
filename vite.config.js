@@ -4,6 +4,7 @@ import { sourceZip } from './scripts/archive.js';
 
 export default defineConfig({
   base: './',
+  server: { fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/artifacts/**', '**/lab/**'] } },
   build: {
     rollupOptions: {
       output: {

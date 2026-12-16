@@ -1,5 +1,7 @@
 # UV Magic
 
+**Private development · not published.** The [environment lab and field measurements](lab/README.md) cover camera-adaptive architecture, sculptures and trees in a separate local Wanderglass snapshot. Use `npm run lab` from this repository with the game installed. The lab is deliberately excluded from the standalone character demo archive.
+
 Camera-adaptive UV layouts for Three.js. MIT licensed. **Prototype · v0.1.0**
 
 A character can have a 2K full-body map and a second 2K map that spends most of its texels on the face. UV Magic measures which layout best resolves the surfaces visible to the camera. It swaps the **UV set and corresponding texture together**, without changing the mesh or triggering on a named shot.

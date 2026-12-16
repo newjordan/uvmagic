@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UV Magic · Field measurements</title>
+<style>
+:root{color-scheme:dark;font:15px/1.5 system-ui;color:#eff3f2;background:#101419}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1160px;padding:28px 24px 50px}
+header,nav,aside{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+a,.accent,th[scope=row]{color:#f6cd8c}a{text-decoration:none}a:hover{text-decoration:underline}
+h1{letter-spacing:-1.3px;margin:18px 0 4px;line-height:1.15;font-weight:590;font-size:clamp(26px,4vw,42px)}
+p,small{color:#b7c1cc;margin:8px 0 22px;max-width:92ch}header{border-bottom:1px solid #32383b;padding-bottom:19px}
+header b{letter-spacing:2px;font-size:13px}select{background:#242c33;color:#fff;padding:8px 12px;border:1px solid #454f54;border-radius:8px;font:inherit}
+figure{position:relative;isolation:isolate;margin:12px 0;aspect-ratio:16/9;background:#090b0d;overflow:hidden;border-radius:12px;--x:50%}
+figure img,figure input{position:absolute;inset:0;width:100%;height:100%;margin:0}#after{clip-path:inset(0 0 0 var(--x))}figure input{appearance:none;opacity:0;cursor:ew-resize}
+figure input::-webkit-slider-thumb{appearance:none;width:1px}figure b{position:absolute;top:12px;padding:5px 10px;border-radius:6px;background:#0e131bee;font-size:13px;left:12px}
+figure .accent{left:auto;right:12px}figure div{position:absolute;inset:0 auto 0 var(--x);width:2px;background:#f8e4c3;box-shadow:0 2px 9px #0007}
+figure div:after{content:'↔';position:absolute;top:50%;transform:translate(-50%,-50%);background:#f8e4c3;color:#121316;border-radius:50%;padding:5px 10px;font-size:20px}
+aside{padding:15px 0 20px}aside strong{display:block;font-size:23px;font-variant-numeric:tabular-nums;font-weight:520}
+section{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+th,td{padding:10px;border-bottom:1px solid #343a3e}th{font-weight:550;color:#c6cdd6}th:first-child{text-align:left}
+#notes{font-size:13px;margin-top:23px}#notes p{max-width:100ch}
+</style></head><body>
+<header><b class="accent">UV MAGIC　/　PRIVATE LAB</b><a href="/">Open Wanderglass →</a></header>
+<h1>Surface detail in Wanderglass</h1>
+<p id="device">Loading local data…</p>
+<nav><select id="scene" aria-label="Camera"></select><select id="resolution" aria-label="Resolution"><option value="1080">1920 × 1080</option><option value="720">1280 × 720</option></select></nav>
+<figure><img id="before" alt="Native framebuffer"><img id="after" alt="Adaptive framebuffer"><b>Native</b><b class="accent">UV Magic</b><div></div><input aria-label="Drag to compare" type="range" min="0" max="100" value="50"></figure>
+<aside></aside>
+<section><table><thead><tr><th>GPU time · ms</th><th>Native p50</th><th>UV p50</th><th>Native p95</th><th>UV p95</th><th>Paired Δ</th><th>Contrast</th></tr></thead><tbody></tbody></table></section>
+<div id="notes"><p>GPU timer queries around full renderer submissions, not gameplay FPS. Paired Δ is the median of the differences between paired batch medians. Small negative numbers can result from run-to-run variation. Both variants use the same HD artwork and post-processing.</p>
+<p>Contrast is the ratio of mean absolute adjacent luma differences in the centre crop. It can increase with noise as well as useful detail. The carved frieze is new artwork, not a recovered source texture. Drag the divider to judge the result yourself.</p><a id="raw">Raw measurements (JSON) →</a></div>
+<script type="module">
+const $ = selector=>document.querySelector(selector);
+const fmt = n=>n.toFixed(3);
+const delta = n=>(n>=0?'+':'')+fmt(n);
+const ratio = s=>s.contrast?(s.contrast.adaptive/s.contrast.native).toFixed(2)+'×':'—';
+const scene=$('#scene'), res=$('#resolution');
+$('figure input').oninput=e=>$('figure').style.setProperty('--x',e.target.value+'%');
+async function load(){
+ const folder=`/measurements/${res.value}/`;
+ $('#raw').href=folder+'results.json';
+ const r=await fetch($('#raw').href);
+ if(!r.ok)throw Error('Run the lab benchmark and contrast analysis to populate this view.');
+ const {device:d,frames,pairs,scenes}=await r.json();
+ $('#device').textContent=`${d.gpu} · ${d.quality} · ${pairs} pairs × ${frames} frames per mode and scene`;
+ const id=Number(scene.value||3);
+ scene.replaceChildren(...scenes.slice(0,-1).map((s,i)=>new Option(s.name,i+1)));
+ scene.value=String(id);
+ const update=()=>{
+  const n=scene.value, s=scenes[n-1], m=s.summary;
+  $('#before').src=folder+n+'-native.png';$('#after').src=folder+n+'-adaptive.png';
+  $('aside').innerHTML=`<div>Native p50<strong>${fmt(m.native.p50)} ms</strong></div><div>Adaptive p50<strong>${fmt(m.adaptive.p50)} ms</strong></div><div>Paired GPU Δ<strong>${delta(m.pairedDelta)} ms</strong></div><div>Shared mip chain<strong>${(d.bytes/1048576).toFixed(2)} MiB</strong></div>`;
+ };
+ $('tbody').replaceChildren(...scenes.map(s=>{
+  const tr=document.createElement('tr'),m=s.summary;
+  for(const value of [s.name,...[m.native.p50,m.adaptive.p50,m.native.p95,m.adaptive.p95].map(fmt),delta(m.pairedDelta),ratio(s)]){
+   const td=document.createElement(tr.cells.length?'td':'th');td.textContent=value;tr.append(td);
+  }return tr;
+ }));
+ scene.onchange=update;update();
+}
+res.onchange=()=>load();load().catch(e=>$('#device').textContent=e.message);
+</script></body></html>
