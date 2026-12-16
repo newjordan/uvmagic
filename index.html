@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f7">
+  <meta name="description" content="Move the camera and watch UV Magic pick and blend a detailed 2K UV atlas for the visible parts of a character. An open-source Three.js demo.">
+  <title>UV Magic — Camera-adaptive UVs</title>
+  <link rel="icon" href="/demo/mark.svg">
+  <script type="module" src="/demo/main.js"></script>
+</head>
+<body>
+  <header>
+    <img src="/demo/mark.svg" alt="" width="32" height="32">
+    <h1>UV Magic</h1><span class="version">v0.1.0</span>
+    <span class="tagline">Camera-adaptive UVs</span>
+    <button class="text" id="about" aria-label="How it works"><i data-i="help"></i><span>How it works</span></button>
+    <a class="source" href="./uvmagic.zip" download><i data-i="download"></i>Get source</a>
+  </header>
+  <main>
+    <section class="stage" aria-label="Interactive 3D viewport">
+      <canvas id="view" tabindex="0" aria-label="Survey robot. Drag to orbit, scroll to zoom, or use the camera shot buttons."></canvas>
+      <p id="loading" role="status">Preparing 2K atlases…</p>
+      <div class="toolbar">
+        <div class="segmented floater" role="group" aria-label="Viewing mode">
+          <button id="adaptive" aria-pressed="true"><i data-i="cube"></i>Preview</button>
+          <button id="compare" aria-pressed="false"><i data-i="split"></i>Compare</button>
+        </div>
+        <div class="tools floater">
+          <button id="minus" aria-label="Zoom out" title="Zoom out (−)"><i data-i="minus"></i></button>
+          <button id="plus" aria-label="Zoom in" title="Zoom in (+)"><i data-i="plus"></i></button>
+          <button id="reset" aria-label="Reset camera" title="Reset camera (R)"><i data-i="reset"></i></button>
+        </div>
+      </div>
+      <div id="split" hidden>
+        <div id="divider"><span>Static · Body</span><span id="rightLabel">Adaptive</span><b><i data-i="arrows"></i></b></div>
+        <input type="range" id="wipe" min="0" max="100" value="50" aria-label="Comparison split position">
+      </div>
+      <div class="camera">
+        <div class="presets floater" role="group" aria-label="Camera shots">
+          <button id="play" aria-label="Play camera tour" title="Play camera tour (Space)"><i data-i="play"></i></button>
+          <span class="separator"></span>
+          <button data-shot="0" title="Full body (1)" aria-pressed="true"><i data-i="body"></i>Full body</button>
+          <button data-shot="1" title="Head (2)" aria-pressed="false"><i data-i="head"></i>Head</button>
+          <button data-shot="2" title="Hands (3)" aria-pressed="false"><i data-i="hand"></i>Hands</button>
+        </div>
+        <div class="hint"><i data-i="move"></i>Drag to orbit<span></span><i data-i="mouse"></i>Scroll to zoom</div>
+      </div>
+    </section>
+    <aside>
+      <div class="atlasTitle"><h2>UV inspector</h2><span class="status"><b></b>Live</span></div>
+      <div class="preview">
+        <canvas id="atlas" width="760" height="760" aria-label="Active UV texture"></canvas>
+        <button id="expand" title="Inspect active texture" aria-label="Expand atlas"><i data-i="expand"></i></button>
+      </div>
+      <div class="caption"><strong id="active">Full body</strong><span>2048 × 2048</span><button id="wire" title="Show UV wireframe" aria-label="UV wireframe" aria-pressed="false"><i data-i="wire"></i></button></div>
+      <hr>
+      <div class="selection"><h3>Layout selection</h3><label><select id="pin" aria-label="Layout selection"><option value="auto">Auto</option><option value="0">Full body</option><option value="1">Head</option><option value="2">Hands</option></select><i data-i="down"></i></label></div>
+      <div class="smallTitle">Match score <button id="scoresHelp" title="How scores work" aria-label="How scores work"><i data-i="info"></i></button></div>
+      <div id="scores" aria-label="Layout match scores"></div>
+      <hr>
+      <div class="coverageTitle"><h3>Visible area</h3><i data-i="focus"></i></div>
+      <div id="distribution"></div>
+      <div id="shares"></div>
+    </aside>
+  </main>
+  <dialog id="info">
+    <form method="dialog"><button aria-label="Close"><i data-i="close"></i></button></form>
+    <img width="36" src="/demo/mark.svg" alt=""><h2>How UV Magic works</h2>
+    <p>The same robot has three different 2K color maps and matching UV sets. Each map gives more space to different parts. Try a <b>Head</b> or <b>Hands</b> shot, then drag the divider in <b>Compare</b>.</p>
+    <h3>What makes a match?</h3>
+    <p>A small depth pass measures the texels available per screen pixel. Each layout earns up to 100% for meeting the target density on visible paint. The full-body map wins near ties. A short hold and a crossfade keep changes smooth.</p>
+    <p><b>Visible area</b> counts only visible textured panels. The scores, not the camera buttons or area labels, choose the map. Use the <b>Auto</b> menu to lock a layout.</p>
+    <h3>Camera controls</h3>
+    <p>Drag to orbit, right-drag to pan, pinch or scroll to dolly. Keys <b>1–3</b> change shot, <b>Space</b> plays the tour, and <b>R</b> resets.</p>
+    <small>MIT licensed · Three.js / WebGL 2 · Original procedural artwork</small>
+  </dialog>
+  <dialog id="inspect">
+    <form method="dialog"><button aria-label="Close"><i data-i="close"></i></button></form>
+    <h2 id="detailTitle">Active atlas</h2>
+    <canvas width="2048" height="2048" id="detail"></canvas>
+    <div class="actions"><button id="showUV" aria-pressed="false"><i data-i="wire"></i>UV wireframe</button><a id="save" download><i data-i="download"></i>Save PNG</a></div>
+  </dialog>
+</body>
+</html>
