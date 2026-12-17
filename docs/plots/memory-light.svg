@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="The same closeup error from half the texture memory. Image error in a closeup against loaded texture memory. Lower and further left is better." font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><rect width="960" height="440" rx="8" fill="#ffffff"/>
+<text x="24" y="36" font-size="20" fill="#191919" text-anchor="start" font-weight="600">The same closeup error from half the texture memory</text>
+<text x="24" y="60" font-size="14" fill="#666666" text-anchor="start" font-weight="400">Image error in a closeup against loaded texture memory. Lower and further left is better.</text>
+<line x1="24" y1="85" x2="48" y2="85" stroke="#f47230" stroke-width="2"/>
+<rect x="31.5" y="80.5" width="9" height="9" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="56" y="90" font-size="14" fill="#191919" text-anchor="start" font-weight="400">Ordinary sheet</text>
+<line x1="184" y1="85" x2="208" y2="85" stroke="#257de0" stroke-width="2"/>
+<circle cx="196" cy="85" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="216" y="90" font-size="14" fill="#191919" text-anchor="start" font-weight="400">UV culling</text>
+<text x="24" y="408" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Points are 512, 1K and 2K sheets. Memory includes the ordinary sheet culling keeps as a fallback. Past 1K, one ordinary 2K sheet suits the marbles better.</text>
+<text x="24" y="426" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Error: RMS over the sculpture’s pixels against an ordinary 4K sheet, in 8-bit levels. Vertical scales differ between sculptures.</text>
+<text x="76" y="128" font-size="14" fill="#191919" text-anchor="start" font-weight="600">Winged Monster, limestone</text>
+<line x1="76" y1="336" x2="296" y2="336" stroke="#b5b5b5" stroke-width="1"/>
+<text x="68" y="340" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0</text>
+<line x1="76" y1="272.6666666666667" x2="296" y2="272.6666666666667" stroke="#e4e4e4" stroke-width="1"/>
+<text x="68" y="276.6666666666667" font-size="12" fill="#666666" text-anchor="end" font-weight="400">5</text>
+<line x1="76" y1="209.33333333333334" x2="296" y2="209.33333333333334" stroke="#e4e4e4" stroke-width="1"/>
+<text x="68" y="213.33333333333334" font-size="12" fill="#666666" text-anchor="end" font-weight="400">10</text>
+<line x1="76" y1="146" x2="296" y2="146" stroke="#e4e4e4" stroke-width="1"/>
+<text x="68" y="150" font-size="12" fill="#666666" text-anchor="end" font-weight="400">15</text>
+<line x1="76" y1="336" x2="76" y2="340" stroke="#b5b5b5" stroke-width="1"/>
+<text x="76" y="355" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">2 MB</text>
+<line x1="149.33333333333331" y1="336" x2="149.33333333333331" y2="340" stroke="#b5b5b5" stroke-width="1"/>
+<text x="149.33333333333331" y="355" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">8 MB</text>
+<line x1="222.66666666666666" y1="336" x2="222.66666666666666" y2="340" stroke="#b5b5b5" stroke-width="1"/>
+<text x="222.66666666666666" y="355" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">32 MB</text>
+<line x1="296" y1="336" x2="296" y2="340" stroke="#b5b5b5" stroke-width="1"/>
+<text x="296" y="355" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">128 MB</text>
+<text x="34" y="241" font-size="12" fill="#666666" text-anchor="middle" font-weight="400" transform="rotate(-90 34 241)">Error, 8-bit levels</text>
+<polyline points="91.2,169.6 164.6,233.3 237.9,290.0" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="86.7" y="165.1" width="9" height="9" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="160.1" y="228.8" width="9" height="9" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="233.4" y="285.5" width="9" height="9" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<polyline points="127.9,238.5 201.2,286.7 274.6,302.0" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="127.9" cy="238.5" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="201.2" cy="286.7" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="274.6" cy="302" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="376" y="128" font-size="14" fill="#191919" text-anchor="start" font-weight="600">Old Arrow Maker, marble</text>
+<line x1="376" y1="336" x2="596" y2="336" stroke="#b5b5b5" stroke-width="1"/>
+<text x="368" y="340" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0</text>
+<line x1="376" y1="272.6666666666667" x2="596" y2="272.6666666666667" stroke="#e4e4e4" stroke-width="1"/>
+<text x="368" y="276.6666666666667" font-size="12" fill="#666666" text-anchor="end" font-weight="400">1</text>
+<line x1="376" y1="209.33333333333334" x2="596" y2="209.33333333333334" stroke="#e4e4e4" stroke-width="1"/>
+<text x="368" y="213.33333333333334" font-size="12" fill="#666666" text-anchor="end" font-weight="400">2</text>
+<line x1="376" y1="146" x2="596" y2="146" stroke="#e4e4e4" stroke-width="1"/>
+<text x="368" y="150" font-size="12" fill="#666666" text-anchor="end" font-weight="400">3</text>
+<line x1="376" y1="336" x2="376" y2="340" stroke="#b5b5b5" stroke-width="1"/>
+<text x="376" y="355" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">2 MB</text>
+<line x1="449.3333333333333" y1="336" x2="449.3333333333333" y2="340" stroke="#b5b5b5" stroke-width="1"/>
+<text x="449.3333333333333" y="355" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">8 MB</text>
+<line x1="522.6666666666666" y1="336" x2="522.6666666666666" y2="340" stroke="#b5b5b5" stroke-width="1"/>
+<text x="522.6666666666666" y="355" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">32 MB</text>
+<line x1="596" y1="336" x2="596" y2="340" stroke="#b5b5b5" stroke-width="1"/>
+<text x="596" y="355" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">128 MB</text>
+<polyline points="391.2,176.1 464.6,258.4 537.9,302.8" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="386.7" y="171.6" width="9" height="9" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="460.1" y="253.89999999999998" width="9" height="9" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="533.4" y="298.3" width="9" height="9" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<polyline points="427.9,264.8 501.2,283.7 574.6,291.4" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="427.9" cy="264.8" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="501.2" cy="283.7" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="574.6" cy="291.4" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="676" y="128" font-size="14" fill="#191919" text-anchor="start" font-weight="600">Helen Waterston, marble</text>
+<line x1="676" y1="336" x2="896" y2="336" stroke="#b5b5b5" stroke-width="1"/>
+<text x="668" y="340" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0</text>
+<line x1="676" y1="272.6666666666667" x2="896" y2="272.6666666666667" stroke="#e4e4e4" stroke-width="1"/>
+<text x="668" y="276.6666666666667" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0.5</text>
+<line x1="676" y1="209.33333333333334" x2="896" y2="209.33333333333334" stroke="#e4e4e4" stroke-width="1"/>
+<text x="668" y="213.33333333333334" font-size="12" fill="#666666" text-anchor="end" font-weight="400">1</text>
+<line x1="676" y1="146" x2="896" y2="146" stroke="#e4e4e4" stroke-width="1"/>
+<text x="668" y="150" font-size="12" fill="#666666" text-anchor="end" font-weight="400">1.5</text>
+<line x1="676" y1="336" x2="676" y2="340" stroke="#b5b5b5" stroke-width="1"/>
+<text x="676" y="355" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">2 MB</text>
+<line x1="749.3333333333334" y1="336" x2="749.3333333333334" y2="340" stroke="#b5b5b5" stroke-width="1"/>
+<text x="749.3333333333334" y="355" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">8 MB</text>
+<line x1="822.6666666666666" y1="336" x2="822.6666666666666" y2="340" stroke="#b5b5b5" stroke-width="1"/>
+<text x="822.6666666666666" y="355" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">32 MB</text>
+<line x1="896" y1="336" x2="896" y2="340" stroke="#b5b5b5" stroke-width="1"/>
+<text x="896" y="355" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">128 MB</text>
+<polyline points="691.2,159.0 764.6,249.9 837.9,293.8" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="686.7" y="154.5" width="9" height="9" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="760.1" y="245.4" width="9" height="9" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<rect x="833.4" y="289.3" width="9" height="9" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<polyline points="727.9,263.4 801.2,273.7 874.6,275.7" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="727.9" cy="263.4" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="801.2" cy="273.7" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="874.6" cy="275.7" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+</svg>

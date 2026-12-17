@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 396" width="960" height="396" role="img" aria-label="No extra drawing time. GPU time to draw the sculptures, per frame. Marks are medians, bars cover the middle half of frames." font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><rect width="960" height="396" rx="8" fill="#ffffff"/>
+<text x="24" y="36" font-size="20" fill="#191919" text-anchor="start" font-weight="600">No extra drawing time</text>
+<text x="24" y="60" font-size="14" fill="#666666" text-anchor="start" font-weight="400">GPU time to draw the sculptures, per frame. Marks are medians, bars cover the middle half of frames.</text>
+<line x1="24" y1="85" x2="48" y2="85" stroke="#f47230" stroke-width="2"/>
+<rect x="31.5" y="80.5" width="9" height="9" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="56" y="90" font-size="14" fill="#191919" text-anchor="start" font-weight="400">Ordinary sheet</text>
+<line x1="184" y1="85" x2="208" y2="85" stroke="#257de0" stroke-width="2"/>
+<circle cx="196" cy="85" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="216" y="90" font-size="14" fill="#191919" text-anchor="start" font-weight="400">UV culling</text>
+<text x="24" y="364" font-size="12" fill="#666666" text-anchor="start" font-weight="400">RTX 3090 at 1080p, 839 frames or more per mark, on and off in alternating blocks. A 60 fps frame is 16.7 ms.</text>
+<text x="24" y="382" font-size="12" fill="#666666" text-anchor="start" font-weight="400">The probe is extra and not shown: about 0.04 to 0.09 ms, 8 times a second, with runs of 1 to 8 ms while other programs shared the GPU.</text>
+<line x1="210" y1="112" x2="210" y2="308" stroke="#b5b5b5" stroke-width="1"/>
+<text x="210" y="327" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0 ms</text>
+<line x1="348" y1="112" x2="348" y2="308" stroke="#e4e4e4" stroke-width="1"/>
+<text x="348" y="327" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.1 ms</text>
+<line x1="486" y1="112" x2="486" y2="308" stroke="#e4e4e4" stroke-width="1"/>
+<text x="486" y="327" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.2 ms</text>
+<line x1="624" y1="112" x2="624" y2="308" stroke="#e4e4e4" stroke-width="1"/>
+<text x="624" y="327" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.3 ms</text>
+<line x1="762" y1="112" x2="762" y2="308" stroke="#e4e4e4" stroke-width="1"/>
+<text x="762" y="327" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.4 ms</text>
+<line x1="900" y1="112" x2="900" y2="308" stroke="#e4e4e4" stroke-width="1"/>
+<text x="900" y="327" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0.5 ms</text>
+<text x="196" y="143" font-size="13" fill="#191919" text-anchor="end" font-weight="400">All three, wide</text>
+<line x1="484.62" y1="130" x2="491.52" y2="130" stroke="#f47230" stroke-width="2"/>
+<rect x="482.88" y="125.5" width="9" height="9" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="503.52" y="134" font-size="12" fill="#666666" text-anchor="start" font-weight="400">0.20</text>
+<line x1="484.62" y1="146" x2="492.9" y2="146" stroke="#257de0" stroke-width="2"/>
+<circle cx="488.76" cy="146" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="504.9" y="150" font-size="12" fill="#666666" text-anchor="start" font-weight="400">0.20</text>
+<text x="196" y="191" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Winged Monster, close</text>
+<line x1="706.8" y1="178" x2="733.02" y2="178" stroke="#f47230" stroke-width="2"/>
+<rect x="718.86" y="173.5" width="9" height="9" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="745.02" y="182" font-size="12" fill="#666666" text-anchor="start" font-weight="400">0.37</text>
+<line x1="705.42" y1="194" x2="738.54" y2="194" stroke="#257de0" stroke-width="2"/>
+<circle cx="723.36" cy="194" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="750.54" y="198" font-size="12" fill="#666666" text-anchor="start" font-weight="400">0.37</text>
+<text x="196" y="239" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Old Arrow Maker, close</text>
+<line x1="495.65999999999997" y1="226" x2="510.84" y2="226" stroke="#f47230" stroke-width="2"/>
+<rect x="496.68" y="221.5" width="9" height="9" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="522.8399999999999" y="230" font-size="12" fill="#666666" text-anchor="start" font-weight="400">0.21</text>
+<line x1="492.9" y1="242" x2="508.08" y2="242" stroke="#257de0" stroke-width="2"/>
+<circle cx="498.42" cy="242" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="520.0799999999999" y="246" font-size="12" fill="#666666" text-anchor="start" font-weight="400">0.21</text>
+<text x="196" y="287" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Helen Waterston, close</text>
+<line x1="708.1800000000001" y1="274" x2="720.5999999999999" y2="274" stroke="#f47230" stroke-width="2"/>
+<rect x="710.5799999999999" y="269.5" width="9" height="9" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="732.5999999999999" y="278" font-size="12" fill="#666666" text-anchor="start" font-weight="400">0.37</text>
+<line x1="704.04" y1="290" x2="723.36" y2="290" stroke="#257de0" stroke-width="2"/>
+<circle cx="715.0799999999999" cy="290" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="735.36" y="294" font-size="12" fill="#666666" text-anchor="start" font-weight="400">0.37</text>
+</svg>

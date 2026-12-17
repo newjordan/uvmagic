@@ -2,13 +2,43 @@
 
 [![Checks](https://github.com/newjordan/uvmagic/actions/workflows/checks.yml/badge.svg)](https://github.com/newjordan/uvmagic/actions/workflows/checks.yml) · [MIT](LICENSE) · Three.js r180 · WebGL 2
 
-**Camera-adaptive UV layouts for Three.js.** This is a research prototype, not a published npm package.
+**Put the texture where the camera looks.** UV Magic measures which surfaces are on screen and swaps in the UV layout that spends its texels there. The mesh stays the same.
 
-A character can have a 2K full-body map and a second 2K map that spends most of its texels on the face. UV Magic measures which layout best resolves the surfaces visible to the camera. It swaps the **UV set and corresponding texture together**, without changing the mesh or triggering on a named shot.
+[![UV culling sharpens a stone face in Wanderglass, the sheet drops hidden pieces and refills, then three library calls run the robot demo](docs/uvmagic.gif)](https://github.com/newjordan/uvmagic/releases/tag/film-sculptures)
 
-![UV Magic running in a browser, with a robot and its full-body texture atlas](docs/preview.jpg)
+*Sculptures: [Wanderglass](https://wanderglass.dev), in its own WebGL 2 renderer. Robot: the Three.js library and demo in this repository. [Watch the film (51 s)](https://github.com/newjordan/uvmagic/releases/tag/film-sculptures).*
+
+```js
+const uv = new AdaptiveUV({ layouts });      // two or three textures
+uv.add(mesh);                                // one UV set per texture
+uv.update(renderer, scene, camera, dt);      // each frame
+```
+
+You author the layouts; the library picks and blends them. This is a research prototype, not a published npm package. [Full setup](#use-your-own-character)
+
+## Measured in Wanderglass
+
+Three museum scans, drawn with ordinary texture sheets and with [UV culling](docs/uv-culling.md).
+
+- **Half the texture memory** for the same closeup error: 5 MB of culled 512 sheets against 11 MB for an ordinary 1K sheet.
+- **41 to 59% less error** in the closest view at 512, with sheets of equal size.
+- **No extra drawing time.** Medians with culling on and off agree to within 0.01 ms.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/plots/memory-dark.svg">
+  <img alt="Closeup image error against texture memory for three sculptures. UV culling on 512 sheets matches ordinary 1K sheets with half the memory." src="docs/plots/memory-light.svg">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/plots/gpu-dark.svg">
+  <img alt="GPU time to draw the sculptures with culling on and off. The medians match to 0.01 milliseconds." src="docs/plots/gpu-light.svg">
+</picture>
+
+Culling is for closeups. Once an ordinary sheet is already sharp enough, or the camera is far away, it gains nothing and can be slightly worse. [Method, distance plot and every number](docs/uv-culling.md#measurements)
 
 ## Run the demo
+
+![UV Magic running in a browser, with a robot and its full-body texture atlas](docs/preview.jpg)
 
 Use Node 22.12+ and a WebGL 2 browser. No cloud service, API key or external model is needed.
 
@@ -33,11 +63,11 @@ The selector uses measurements, not the shot names. A higher score is **not** a 
 
 ## UV culling in a game
 
-The camera sees one side of a model at a time, so a closeup does not need the far side in its texture. [Wanderglass](docs/uv-culling.md) takes the idea that far with three museum scans: any number of layouts per model, each holding only the charts its view can see, enlarged to fill the sheet. In closeups that gives 2.1 to 3.3 times the texels across the surface at the same map size.
+The camera sees one side of a model at a time, so a closeup does not need the far side in its texture. [Wanderglass](https://wanderglass.dev) takes the idea that far with three museum scans: any number of layouts per model, each holding only the charts its view can see, enlarged to fill the sheet. In closeups that gives 2.1 to 3.3 times the texels across the surface at the same map size.
 
 ![The schematic: the camera sees the face, the probe reports which charts show, and the sheet holds only those](docs/culling.jpg)
 
-[How it works, what it costs, and how to build the layouts](docs/uv-culling.md) · [Watch the film (51 s)](https://github.com/newjordan/uvmagic/releases/tag/film-sculptures)
+[How it works, what it costs, and how to build the layouts](docs/uv-culling.md)
 
 This runs in the game's own WebGL 2 renderer. The Three.js library in this repository still takes two or three layouts that each cover every face.
 
@@ -118,7 +148,7 @@ npm run preview          # serve the static build locally
 npm run source           # standalone uvmagic.zip
 ```
 
-Set `CHROMIUM_PATH` to override the browser binary. The browser test can use software WebGL. To contribute, include a reproducible camera path or fixture and a focused regression test. The code and procedural artwork are [MIT licensed](LICENSE). The Tripo models are separate private assets, not covered by the code license. The demo uses Three.js (MIT) and Inter (SIL OFL 1.1); their licenses ship with the static build.
+Set `CHROMIUM_PATH` to override the browser binary. The browser test can use software WebGL. To contribute, include a reproducible camera path or fixture and a focused regression test. The code and procedural artwork are [MIT licensed](LICENSE). The Tripo models are separate private assets, not covered by the code license. Neither is the Wanderglass footage in `docs/`. The sculptures are Smithsonian Open Access scans, CC0. The demo uses Three.js (MIT) and Inter (SIL OFL 1.1); their licenses ship with the static build.
 
 
 ## Research and private inputs
