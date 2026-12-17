@@ -17,7 +17,7 @@ try {
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type()==='error') errors.push(m.text()); });
-  page.setDefaultTimeout(8500);
+  page.setDefaultTimeout(process.env.CI ? 30000 : 8500);
   await page.goto(url);
   await page.locator('#loading').waitFor({state:'hidden'});
   const result = await page.evaluate(async () => (await import('/test/fixture.js')).probe());
