@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img" aria-label="The gain is in closeups, and fades with distance. Image error as the camera backs away, with both methods on sheets of the same size. Lower is better." font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><rect width="960" height="640" rx="8" fill="#191919"/>
-<text x="24" y="36" font-size="20" fill="#efefef" text-anchor="start" font-weight="600">The gain is in closeups, and fades with distance</text>
-<text x="24" y="60" font-size="14" fill="#9c9c9c" text-anchor="start" font-weight="400">Image error as the camera backs away, with both methods on sheets of the same size. Lower is better.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img" aria-label="Error by camera distance. How different the picture is from one drawn with a 4K texture, as the camera moves away. Lower is better." font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><rect width="960" height="640" rx="8" fill="#191919"/>
+<text x="24" y="36" font-size="20" fill="#efefef" text-anchor="start" font-weight="600">Error by camera distance</text>
+<text x="24" y="60" font-size="14" fill="#9c9c9c" text-anchor="start" font-weight="400">How different the picture is from one drawn with a 4K texture, as the camera moves away. Lower is better.</text>
 <line x1="24" y1="85" x2="48" y2="85" stroke="#e76624" stroke-width="2"/>
 <rect x="31.5" y="80.5" width="9" height="9" fill="#e76624" stroke="#191919" stroke-width="2"/>
-<text x="56" y="90" font-size="14" fill="#efefef" text-anchor="start" font-weight="400">Ordinary sheet</text>
+<text x="56" y="90" font-size="14" fill="#efefef" text-anchor="start" font-weight="400">Normal texture</text>
 <line x1="184" y1="85" x2="208" y2="85" stroke="#338ced" stroke-width="2"/>
 <circle cx="196" cy="85" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
 <text x="216" y="90" font-size="14" fill="#efefef" text-anchor="start" font-weight="400">UV culling</text>
-<text x="24" y="608" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">Distance from the face in statue heights. Error: RMS over the sculpture’s pixels against an ordinary 4K sheet, in 8-bit levels.</text>
-<text x="24" y="626" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">Vertical scales differ between sculptures. Each point uses the layout the probe picked there; where it picked the ordinary sheet, the two meet.</text>
-<text x="76" y="128" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">Winged Monster, 512 sheets</text>
+<text x="24" y="608" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">Distance is from the face, in statue heights. Error is the RMS difference over the statue’s pixels, on a scale of 0 to 255.</text>
+<text x="24" y="626" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">Each statue has its own vertical scale. The lines meet where the game picked the full texture.</text>
+<text x="76" y="128" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">Winged Monster, 512 textures</text>
 <line x1="76" y1="306" x2="296" y2="306" stroke="#5a5a5a" stroke-width="1"/>
 <text x="68" y="310" font-size="12" fill="#9c9c9c" text-anchor="end" font-weight="400">0</text>
 <line x1="76" y1="252.66666666666669" x2="296" y2="252.66666666666669" stroke="#303030" stroke-width="1"/>
@@ -28,7 +28,7 @@
 <text x="262.85881543466337" y="325" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="400">2</text>
 <line x1="296" y1="306" x2="296" y2="310" stroke="#5a5a5a" stroke-width="1"/>
 <text x="296" y="325" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="400">2.8</text>
-<text x="34" y="226" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="400" transform="rotate(-90 34 226)">Error, 8-bit levels</text>
+<text x="34" y="226" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="400" transform="rotate(-90 34 226)">Error</text>
 <polyline points="76.0,165.9 104.3,169.6 135.7,180.2 166.3,190.3 194.6,202.2 227.7,216.9 262.9,230.9 296.0,242.5" fill="none" stroke="#e76624" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="71.5" y="161.4" width="9" height="9" fill="#e76624" stroke="#191919" stroke-width="2"/>
 <rect x="99.8" y="165.1" width="9" height="9" fill="#e76624" stroke="#191919" stroke-width="2"/>
@@ -47,7 +47,7 @@
 <circle cx="227.7" cy="242" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
 <circle cx="262.9" cy="243.2" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
 <circle cx="296" cy="246.2" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<text x="376" y="128" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">Old Arrow Maker, 512 sheets</text>
+<text x="376" y="128" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">Old Arrow Maker, 512 textures</text>
 <line x1="376" y1="306" x2="596" y2="306" stroke="#5a5a5a" stroke-width="1"/>
 <text x="368" y="310" font-size="12" fill="#9c9c9c" text-anchor="end" font-weight="400">0</text>
 <line x1="376" y1="252.66666666666669" x2="596" y2="252.66666666666669" stroke="#303030" stroke-width="1"/>
@@ -84,7 +84,7 @@
 <circle cx="527.7" cy="216.7" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
 <circle cx="562.9" cy="220.3" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
 <circle cx="596" cy="222.3" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<text x="676" y="128" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">Helen Waterston, 512 sheets</text>
+<text x="676" y="128" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">Helen Waterston, 512 textures</text>
 <line x1="676" y1="306" x2="896" y2="306" stroke="#5a5a5a" stroke-width="1"/>
 <text x="668" y="310" font-size="12" fill="#9c9c9c" text-anchor="end" font-weight="400">0</text>
 <line x1="676" y1="252.66666666666669" x2="896" y2="252.66666666666669" stroke="#303030" stroke-width="1"/>
@@ -121,7 +121,7 @@
 <circle cx="827.7" cy="251.2" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
 <circle cx="862.9" cy="252.8" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
 <circle cx="896" cy="247.3" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<text x="76" y="356" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">Winged Monster, 1K sheets</text>
+<text x="76" y="356" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">Winged Monster, 1K textures</text>
 <line x1="76" y1="534" x2="296" y2="534" stroke="#5a5a5a" stroke-width="1"/>
 <text x="68" y="538" font-size="12" fill="#9c9c9c" text-anchor="end" font-weight="400">0</text>
 <line x1="76" y1="480.6666666666667" x2="296" y2="480.6666666666667" stroke="#303030" stroke-width="1"/>
@@ -140,7 +140,7 @@
 <text x="262.85881543466337" y="553" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="400">2</text>
 <line x1="296" y1="534" x2="296" y2="538" stroke="#5a5a5a" stroke-width="1"/>
 <text x="296" y="553" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="400">2.8</text>
-<text x="34" y="454" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="400" transform="rotate(-90 34 454)">Error, 8-bit levels</text>
+<text x="34" y="454" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="400" transform="rotate(-90 34 454)">Error</text>
 <polyline points="76.0,447.6 104.3,450.2 135.7,458.4 166.3,466.2 194.6,477.2 227.7,489.8 262.9,501.3 296.0,507.6" fill="none" stroke="#e76624" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="71.5" y="443.1" width="9" height="9" fill="#e76624" stroke="#191919" stroke-width="2"/>
 <rect x="99.8" y="445.7" width="9" height="9" fill="#e76624" stroke="#191919" stroke-width="2"/>
@@ -159,7 +159,7 @@
 <circle cx="227.7" cy="497" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
 <circle cx="262.9" cy="502" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
 <circle cx="296" cy="507.6" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<text x="376" y="356" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">Old Arrow Maker, 1K sheets</text>
+<text x="376" y="356" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">Old Arrow Maker, 1K textures</text>
 <line x1="376" y1="534" x2="596" y2="534" stroke="#5a5a5a" stroke-width="1"/>
 <text x="368" y="538" font-size="12" fill="#9c9c9c" text-anchor="end" font-weight="400">0</text>
 <line x1="376" y1="480.6666666666667" x2="596" y2="480.6666666666667" stroke="#303030" stroke-width="1"/>
@@ -196,7 +196,7 @@
 <circle cx="527.7" cy="478.6" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
 <circle cx="562.9" cy="463.6" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
 <circle cx="596" cy="476.6" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<text x="676" y="356" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">Helen Waterston, 1K sheets</text>
+<text x="676" y="356" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">Helen Waterston, 1K textures</text>
 <line x1="676" y1="534" x2="896" y2="534" stroke="#5a5a5a" stroke-width="1"/>
 <text x="668" y="538" font-size="12" fill="#9c9c9c" text-anchor="end" font-weight="400">0</text>
 <line x1="676" y1="480.6666666666667" x2="896" y2="480.6666666666667" stroke="#303030" stroke-width="1"/>

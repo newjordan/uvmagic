@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="The same closeup error from half the texture memory. Image error in a closeup against loaded texture memory. Lower and further left is better." font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><rect width="960" height="440" rx="8" fill="#191919"/>
-<text x="24" y="36" font-size="20" fill="#efefef" text-anchor="start" font-weight="600">The same closeup error from half the texture memory</text>
-<text x="24" y="60" font-size="14" fill="#9c9c9c" text-anchor="start" font-weight="400">Image error in a closeup against loaded texture memory. Lower and further left is better.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="Error up close, by texture memory. How different the picture is from one drawn with a 4K texture. Lower is better." font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><rect width="960" height="440" rx="8" fill="#191919"/>
+<text x="24" y="36" font-size="20" fill="#efefef" text-anchor="start" font-weight="600">Error up close, by texture memory</text>
+<text x="24" y="60" font-size="14" fill="#9c9c9c" text-anchor="start" font-weight="400">How different the picture is from one drawn with a 4K texture. Lower is better.</text>
 <line x1="24" y1="85" x2="48" y2="85" stroke="#e76624" stroke-width="2"/>
 <rect x="31.5" y="80.5" width="9" height="9" fill="#e76624" stroke="#191919" stroke-width="2"/>
-<text x="56" y="90" font-size="14" fill="#efefef" text-anchor="start" font-weight="400">Ordinary sheet</text>
+<text x="56" y="90" font-size="14" fill="#efefef" text-anchor="start" font-weight="400">Normal texture</text>
 <line x1="184" y1="85" x2="208" y2="85" stroke="#338ced" stroke-width="2"/>
 <circle cx="196" cy="85" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
 <text x="216" y="90" font-size="14" fill="#efefef" text-anchor="start" font-weight="400">UV culling</text>
-<text x="24" y="408" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">Points are 512, 1K and 2K sheets. Memory includes the ordinary sheet culling keeps as a fallback. Past 1K, one ordinary 2K sheet suits the marbles better.</text>
-<text x="24" y="426" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">Error: RMS over the sculpture’s pixels against an ordinary 4K sheet, in 8-bit levels. Vertical scales differ between sculptures.</text>
+<text x="24" y="408" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">The three points on each line are 512, 1K and 2K textures. UV culling loads two textures, and both are counted in the memory.</text>
+<text x="24" y="426" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">Error is the RMS difference over the statue’s pixels, on a scale of 0 to 255. Each statue has its own vertical scale.</text>
 <text x="76" y="128" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">Winged Monster, limestone</text>
 <line x1="76" y1="336" x2="296" y2="336" stroke="#5a5a5a" stroke-width="1"/>
 <text x="68" y="340" font-size="12" fill="#9c9c9c" text-anchor="end" font-weight="400">0</text>
@@ -26,7 +26,7 @@
 <text x="222.66666666666666" y="355" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="400">32 MB</text>
 <line x1="296" y1="336" x2="296" y2="340" stroke="#5a5a5a" stroke-width="1"/>
 <text x="296" y="355" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="400">128 MB</text>
-<text x="34" y="241" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="400" transform="rotate(-90 34 241)">Error, 8-bit levels</text>
+<text x="34" y="241" font-size="12" fill="#9c9c9c" text-anchor="middle" font-weight="400" transform="rotate(-90 34 241)">Error</text>
 <polyline points="91.2,169.6 164.6,233.3 237.9,290.0" fill="none" stroke="#e76624" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="86.7" y="165.1" width="9" height="9" fill="#e76624" stroke="#191919" stroke-width="2"/>
 <rect x="160.1" y="228.8" width="9" height="9" fill="#e76624" stroke="#191919" stroke-width="2"/>

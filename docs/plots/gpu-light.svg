@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 396" width="960" height="396" role="img" aria-label="No extra drawing time. GPU time to draw the sculptures, per frame. Marks are medians, bars cover the middle half of frames." font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><rect width="960" height="396" rx="8" fill="#ffffff"/>
-<text x="24" y="36" font-size="20" fill="#191919" text-anchor="start" font-weight="600">No extra drawing time</text>
-<text x="24" y="60" font-size="14" fill="#666666" text-anchor="start" font-weight="400">GPU time to draw the sculptures, per frame. Marks are medians, bars cover the middle half of frames.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 396" width="960" height="396" role="img" aria-label="Drawing time, with and without UV culling. GPU time per frame to draw the statues. Marks are medians. Lines cover the middle half of the frames." font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><rect width="960" height="396" rx="8" fill="#ffffff"/>
+<text x="24" y="36" font-size="20" fill="#191919" text-anchor="start" font-weight="600">Drawing time, with and without UV culling</text>
+<text x="24" y="60" font-size="14" fill="#666666" text-anchor="start" font-weight="400">GPU time per frame to draw the statues. Marks are medians. Lines cover the middle half of the frames.</text>
 <line x1="24" y1="85" x2="48" y2="85" stroke="#f47230" stroke-width="2"/>
 <rect x="31.5" y="80.5" width="9" height="9" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
-<text x="56" y="90" font-size="14" fill="#191919" text-anchor="start" font-weight="400">Ordinary sheet</text>
+<text x="56" y="90" font-size="14" fill="#191919" text-anchor="start" font-weight="400">Normal texture</text>
 <line x1="184" y1="85" x2="208" y2="85" stroke="#257de0" stroke-width="2"/>
 <circle cx="196" cy="85" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <text x="216" y="90" font-size="14" fill="#191919" text-anchor="start" font-weight="400">UV culling</text>
-<text x="24" y="364" font-size="12" fill="#666666" text-anchor="start" font-weight="400">RTX 3090 at 1080p, 839 frames or more per mark, on and off in alternating blocks. A 60 fps frame is 16.7 ms.</text>
-<text x="24" y="382" font-size="12" fill="#666666" text-anchor="start" font-weight="400">The probe is extra and not shown: about 0.04 to 0.09 ms, 8 times a second, with runs of 1 to 8 ms while other programs shared the GPU.</text>
+<text x="24" y="364" font-size="12" fill="#666666" text-anchor="start" font-weight="400">RTX 3090 at 1080p, 839 frames or more per mark. At 60 fps, one frame is 16.7 ms.</text>
+<text x="24" y="382" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Checking what the camera sees is not included. It usually took 0.04 to 0.09 ms, 8 times a second, and sometimes 1 to 8 ms.</text>
 <line x1="210" y1="112" x2="210" y2="308" stroke="#b5b5b5" stroke-width="1"/>
 <text x="210" y="327" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0 ms</text>
 <line x1="348" y1="112" x2="348" y2="308" stroke="#e4e4e4" stroke-width="1"/>

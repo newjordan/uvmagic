@@ -1,65 +1,71 @@
-# UV culling by camera
+# UV culling
 
-A texture sheet normally holds the whole model. Up close, most of it is out of sight: the back, the far side, everything outside the frame. UV culling gives each view its own layout of the same UVs. Charts the view cannot see are left out, and the rest grow to fill the sheet.
+A texture normally covers the whole model. Up close, the camera only sees part of the model, so most of the texture is not used.
 
-It was built in [Wanderglass](https://wanderglass.dev), a WebGL 2 game, on three Smithsonian scans released as CC0: *Kneeling Winged Monster*, and Edmonia Lewis's *Old Arrow Maker* and *Helen Ruthven Waterston*.
+UV culling makes a separate texture for each view, such as the front, the back or the face. Pieces of the texture that cannot be seen from that view are left out. The other pieces are made bigger to use the free space, so they have more pixels and look sharper.
 
-![The same closeup twice, from 1K maps: soft on the left, crisp on the right](culling-game.jpg)
+We built this in [Wanderglass](https://wanderglass.dev), a WebGL 2 game, with three Smithsonian scans that are free to use (CC0): *Kneeling Winged Monster*, and *Old Arrow Maker* and *Helen Ruthven Waterston* by Edmonia Lewis.
 
-*The same closeup from 1K maps. Left: the full layout. Right: the `face` layout.*
+![The same closeup with and without UV culling](culling-game.jpg)
 
-## The data
+*Both sides use 1K textures. The left side uses the texture of the whole statue. The right side uses the face texture.*
 
-A model has one mesh, one unwrap and any number of layouts. A chart only moves and scales between layouts, so a layout is one row per chart:
+## What is stored
+
+Each model has one mesh and one set of UVs. A layout is one arrangement of the texture pieces. Pieces are only moved and scaled between layouts, so a layout needs four numbers per piece:
 
 ```text
 scale, offsetX, offsetY, present
 pageUV = fullUV * scale + offset
 ```
 
-Adding a view costs that row and its images. The mesh, its UVs and its tangents are stored once. The scans have 107 to 110 charts and 8 or 9 layouts each: `full`, `front`, `left`, `back`, `right`, and closeups such as `face`, `wing`, `hands` and `braid`.
+`present` says whether the piece is in that layout. Each layout also has its own color and relief images. The mesh, UVs and tangents are stored once.
 
-| Guardian layout | Charts kept, of 110 | Typical chart scale |
+The statues have 107 to 110 pieces and 8 or 9 layouts each: `full`, `front`, `left`, `back`, `right`, and closeups such as `face`, `wing`, `hands` and `braid`. These are some of the layouts for the Winged Monster:
+
+| Layout | Pieces included, of 110 | Typical piece size |
 | --- | ---: | ---: |
-| full | 110 | 1.00 |
-| front | 82 | 1.38 |
-| back | 63 | 1.41 |
-| face | 28 | 2.10 |
-| wing | 22 | 2.35 |
+| full | 110 | 1.00x |
+| front | 82 | 1.38x |
+| back | 63 | 1.41x |
+| face | 28 | 2.10x |
+| wing | 22 | 2.35x |
 
-## The choice
+## How the game picks a layout
 
-1. About 8 times a second the models in view are drawn into a buffer 128 pixels across. Each pixel records which chart it sees and how many texels of the full layout it has.
-2. From that one readback the CPU scores every layout: the mean over visible pixels of `min(texels per pixel, 1)`. More layouts need no more drawing.
-3. The best must win by a margin, twice running. Its maps are fetched, and only then is it faded in over 0.36 s.
-4. The full layout stays loaded. It covers any chart the current layout leaves out, so a fast camera turn shows a softer surface, never a hole.
+1. About 8 times a second, the game draws the visible statues into a small hidden image, 128 pixels wide. Each pixel records which texture piece is there and how many texture pixels it gets from the full layout.
+2. The game uses that image to score every layout. The score is the average of `min(texture pixels per screen pixel, 1)` over the visible pixels. Adding layouts does not add any drawing.
+3. If another layout scores higher by a set amount twice in a row, the game loads its images and then fades to it over 0.36 seconds.
+4. The full layout always stays loaded. If the camera turns quickly and sees a piece that is missing from the current layout, the game uses the full layout for that piece. It looks blurrier until the next layout loads.
 
-## What it gives and what it costs
+## Benefits and costs
 
-Linear texels across the visible surface, against the full layout at the same map size (middle value over the probe's pixels):
+This is how many more texture pixels the visible surface gets along each side, compared with the full layout at the same texture size:
 
-| Closeup | Gain |
+| Closeup | Texture pixels |
 | --- | ---: |
-| Guardian, face | 2.1x |
-| Waterston, lace | 2.3x |
-| Guardian, wing | 2.5x |
-| Arrow Maker, father | 3.3x |
+| Winged Monster, face | 2.1x |
+| Helen Waterston, lace | 2.3x |
+| Winged Monster, wing | 2.5x |
+| Old Arrow Maker, father | 3.3x |
 
-- **Memory.** Two sheets are loaded in a closeup, the full one and the view's. Two 1K sheets of color and relief take 21 MB uncompressed, half of one 2K sheet. By texel count that is about as much detail in these closeups; by picture error it matches 2K on the limestone and falls short of it on the marbles.
-- **Speed.** Drawing takes the same GPU time with culling on or off. The probe is extra: see [Measurements](#measurements).
-- **Download.** Every layout is another set of images: 26 layouts at 4K come to 167 MB, fetched as needed.
-- **Limits.** A layout cannot add detail the source lacks. Views are chosen when the model is baked. Static models only, so far. Not tested on phones.
+- **Memory:** up close, two textures are loaded: the full one and the one for that view. At 1K, with color and relief, they use 21 MB. One 2K texture uses 43 MB. Compared with that 2K texture, the error is about the same on the Winged Monster and higher on the two marble statues.
+- **Speed:** drawing takes the same GPU time with UV culling on or off. Checking what the camera sees takes extra time. See the [test results](#test-results).
+- **Download:** each layout has its own images. All 26 layouts at 4K are 167 MB. They are downloaded when needed.
+- **Limits:** UV culling cannot add detail that is not in the source. The views are chosen when the textures are made. It has only been used on models that do not move or bend. It has not been tested on phones.
 
-## Measurements
+## Test results
 
-RTX 3090, Chromium on Linux, 1920x1080, 17 December 2026, in a development build of the game with the sculptures added.
+Tested on 17 December 2026 with an RTX 3090 and Chromium on Linux at 1920x1080, in a development version of the game with the statues added.
+
+### Memory
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="plots/memory-dark.svg">
-  <img alt="Closeup image error against texture memory for three sculptures. UV culling on 512 sheets matches ordinary 1K sheets with half the memory." src="plots/memory-light.svg">
+  <img alt="Error in a closeup plotted against texture memory" src="plots/memory-light.svg">
 </picture>
 
-| Sculpture | Sheet | Ordinary: memory | error | Culled: memory | error |
+| Statue | Texture size | Normal: memory | Normal: error | UV culling: memory | UV culling: error |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Winged Monster | 512 | 2.7 MB | 13.14 | 5.3 MB | 7.70 |
 | Winged Monster | 1024 | 10.7 MB | 8.10 | 21.3 MB | 3.89 |
@@ -71,24 +77,36 @@ RTX 3090, Chromium on Linux, 1920x1080, 17 December 2026, in a development build
 | Helen Waterston | 1024 | 10.7 MB | 0.68 | 21.3 MB | 0.49 |
 | Helen Waterston | 2048 | 42.7 MB | 0.33 | 85.3 MB | 0.48 |
 
-**Error** is the RMS difference, in 8-bit levels, over the sculpture's own pixels. Time is frozen, 12 frames are averaged, and each setting is compared with the ordinary sheet at 4K. That reference favors ordinary sheets: a culled sheet is resampled, so it can never match exactly, which is part of why the marbles stop improving. Culled values use the layout the probe picked. The camera is 0.3 statue heights from the face. Memory is uncompressed color and relief with mipmaps, and counts the fallback sheet.
+The camera is close to the face, at 0.3 times the statue's height. Memory includes color and relief textures with mipmaps, uncompressed. For UV culling it also includes the full texture that stays loaded.
+
+**Error** is how different the picture is from the same picture drawn with a normal 4K texture. It is the RMS difference over the statue's pixels, on a scale of 0 to 255. We froze the game and averaged 12 frames for each picture. UV culling used whichever layout the game picked.
+
+This comparison slightly favors normal textures, because the 4K reference is a normal texture. UV culling textures are resampled, so they never match it exactly. This is part of the reason the marble statues stop improving at larger sizes.
+
+### Distance
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="plots/distance-dark.svg">
-  <img alt="Image error against camera distance at 512 and 1K. Culling helps most in closeups and the lines meet as the camera backs away." src="plots/distance-light.svg">
+  <img alt="Error plotted against camera distance, for 512 and 1K textures" src="plots/distance-light.svg">
 </picture>
 
-Backing away, the difference shrinks until the probe goes back to the ordinary sheet. On the marbles at 1K, culling is no better beyond about 0.75 statue heights, and at times slightly worse.
+As the camera moves away, the difference gets smaller, and at some point the game switches back to the full layout. With 1K textures on the marble statues, UV culling did not help beyond about 0.75 times the statue's height, and was sometimes slightly worse.
+
+### Drawing time
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="plots/gpu-dark.svg">
-  <img alt="GPU time to draw the sculptures with culling on and off. The medians match to 0.01 milliseconds." src="plots/gpu-light.svg">
+  <img alt="GPU time to draw the statues, with and without UV culling" src="plots/gpu-light.svg">
 </picture>
 
-**The probe** runs about 8 times a second. In most views its median was 0.04 to 0.09 ms, but every view had some probes of 2 to 8 ms, and for Helen Waterston most took over 1 ms. Other programs were using the GPU during those runs, which may explain it. Measure it on your own hardware.
+Checking what the camera sees is not included in this plot. It runs about 8 times a second. In most views the median was 0.04 to 0.09 ms, but every view had some checks that took 2 to 8 ms, and for Helen Waterston most took over 1 ms. Other programs were using the GPU at the time, which may be the cause. Measure it on your own hardware.
 
-These are three static models on one fast desktop GPU. Phones and weaker GPUs are untested. All values are in [`plots/wanderglass.json`](plots/wanderglass.json); [`measure.js`](plots/measure.js) and [`probe.js`](plots/probe.js) took them and [`plot.js`](plots/plot.js) draws the plots. The measuring scripts need the game's development build, which is not in this repository.
+### What was not tested
 
-## Checking it
+We only tested three still models on one fast desktop GPU. We did not test phones or slower GPUs.
 
-Compare pictures, not scores. The selector can pick the right layout, load it and fade it in while the shader goes on drawing the full one, and every number still looks right. Hold the camera, let the choice settle, and require that the pixels differ from the full layout's.
+All the numbers are in [`plots/wanderglass.json`](plots/wanderglass.json). [`measure.js`](plots/measure.js) and [`probe.js`](plots/probe.js) ran the tests, and [`plot.js`](plots/plot.js) draws the plots. The test scripts need the development version of the game, which is not in this repository.
+
+## Checking that it works
+
+Compare the pictures, not only the scores. We had a bug where the game picked and loaded the right layout but kept drawing the full one, and all the numbers still looked correct. To check, hold the camera still, wait for the fade to finish, and make sure the picture is different from the one drawn with the full layout.
