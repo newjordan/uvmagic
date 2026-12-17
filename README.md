@@ -31,6 +31,16 @@ The sample character, its three full-coverage 2048×2048 color maps and its UV s
 
 The selector uses measurements, not the shot names. A higher score is **not** a percentage improvement in image quality. Compare under a fixed camera, and budget for overlapping textures during transitions.
 
+## UV culling in a game
+
+The camera sees one side of a model at a time, so a closeup does not need the far side in its texture. [Wanderglass](docs/uv-culling.md) takes the idea that far with three museum scans: any number of layouts per model, each holding only the charts its view can see, enlarged to fill the sheet. In closeups that gives 2.1 to 3.3 times the texels across the surface at the same map size.
+
+![The schematic: the camera sees the face, the probe reports which charts show, and the sheet holds only those](docs/culling.jpg)
+
+[How it works, what it costs, and how to build the layouts](docs/uv-culling.md) · [Watch the film (51 s)](https://github.com/newjordan/uvmagic/releases/tag/film-sculptures)
+
+This runs in the game's own WebGL 2 renderer. The Three.js library in this repository still takes two or three layouts that each cover every face.
+
 ## Use your own character
 
 1. Author two or three UV sets on the same topology. Use a balanced layout first. Each layout must cover every registered face, even the ones it de-emphasizes. Leave padded gutters for filtering.
