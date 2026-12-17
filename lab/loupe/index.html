@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>White Oak · UV Magic</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css">
+<script type="importmap">{"imports":{"three":"/three.module.js"}}</script>
+</head><body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></symbol>
+<symbol id="dl" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="two" viewBox="0 0 24 24"><rect x="2.5" y="4" width="7.5" height="16" rx="1.5"/><rect x="14" y="4" width="7.5" height="16" rx="1.5"/></symbol>
+<symbol id="wipe" viewBox="0 0 24 24"><path d="M12 2v20M8 5H3v14h5m8 0h5V5h-5M8 12H5m11 0h3"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></symbol>
+<symbol id="ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M6 18A9 9 0 0 0 18 6M7 14a6 6 0 0 0 7-7"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+<symbol id="chain" viewBox="0 0 24 24"><path d="m9 15 6-6M8 10l-3 3a4 4 0 1 0 6 6l3-3m-4-8 3-3a4 4 0 1 1 6 6l-3 3"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6.5 4 20 12 6.5 20Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+</defs></svg>
+<header><div class="title"><svg class="logo" viewBox="0 0 38 36" fill="none"><path d="M2 6 17 12 35 3 32 26 17 33 5 27Z M17 12v21M2 6l15 27L35 3M5 27l12-15 15 14"/></svg><strong>UV Magic</strong><span>White Oak</span></div>
+<div class="switch"><button id="pairView" aria-pressed="true"><svg><use href="#two"/></svg>Side by side</button><button id="wipeView" aria-pressed="false"><svg><use href="#wipe"/></svg>Wipe</button></div>
+<div class="actions"><button class="icon" aria-label="About the comparison" title="About & controls" id="about"><svg><use href="#help"/></svg></button><button id="get" aria-label="Download 4K assets"><svg><use href="#dl"/></svg><span>4K assets</span></button></div></header>
+<main>
+<section id="stage" aria-label="Linked 3D comparison">
+<canvas id="view" aria-label="Drag to orbit, scroll to zoom, double click to focus" tabindex="0"></canvas>
+<div id="divider"><button aria-label="Wipe position" role="slider" aria-valuenow="50" aria-valuemin="4" aria-valuemax="97" id="handle"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></svg></button></div>
+<div class="pane left"><label class="flag"><b>A</b><select id="base" aria-label="Left material"><option value="4">Static 4K</option><option value="2">Static 2K</option><option value="old">Previous 4K</option></select><svg><use href="#down"/></svg></label>
+<div class="sheet"><img id="fixedPage" src="/body/atlas.jpg" alt="Static UV atlas"><div><small>FIXED UV</small><strong>Full statue</strong></div></div></div>
+<div class="pane right"><label class="flag"><b>B</b><select id="adaptive" aria-label="Right material"><option value="4">Adaptive 4K</option><option value="2">Adaptive 2K</option></select><svg><use href="#down"/></svg></label>
+<div class="sheet"><img id="page" src="/body/atlas.jpg" alt="Active UV atlas"><div><small><i></i> LIVE UV</small><strong id="layout">Full statue</strong></div></div></div>
+<div id="density" title="Linear texel density relative to the left at the frame center"><strong>1.0×</strong> <span>texel density</span></div>
+<div id="load" role="status"><div>Preparing materials</div><progress max="100" value="0"></progress><p id="fallback" hidden><a href="">Retry</a> · <a href="/?size=2">Try 2K</a> · <a href="/repair.jpg" target="_blank" rel="noopener">Before and after ↗</a> · <a href="/comparison.jpg">See the 4K comparison</a></p></div>
+</section>
+<div class="tools"><label class="channel"><svg><use href="#ball"/></svg><select id="channel" aria-label="Material channel"><option>Lit material</option><option>Base color</option><option>Tangent normal</option><option>Roughness</option><option>Metallic</option><option>Occlusion</option><option>UV grid</option><option>Surface normal</option><option>Height ×3</option><option>Neutral clay</option><option>No normal map</option></select><svg><use href="#down"/></svg></label>
+<label class="slider"><svg><use href="#sun"/></svg><span>Light</span><input id="light" aria-label="Rotate studio light" type="range" min="-180" max="180" value="0"></label>
+<div class="hint"><svg><use href="#chain"/></svg>Linked cameras <em>·</em> Drag to orbit <em>·</em> Scroll to zoom</div>
+<label class="slider"><svg><use href="#zoom"/></svg><span>Zoom</span><input id="zoomLevel" type="range" aria-label="Camera zoom" min="0" max="1000" value="450"></label>
+<button class="icon" id="home" aria-label="Reset camera and lighting" title="Reset camera & light (R)"><svg><use href="#reset"/></svg></button><button class="icon" id="expand" aria-label="Fullscreen" title="Fullscreen (F)"><svg><use href="#full"/></svg></button></div>
+<nav aria-label="Camera presets"><button id="tour" title="Play or pause tour (Space)" aria-pressed="false"><svg><use href="#play"/></svg><span>Play tour</span></button><div id="shots"></div></nav>
+</main>
+<dialog id="info"><button aria-label="Close" class="close">×</button><small>UV MAGIC &nbsp; / &nbsp; WHITE OAK</small><h2>One mesh, two ways to spend the texels.</h2><p>A keeps one atlas for the whole statue. B measures the visible surface and fades between full, horse and knight layouts. Each layout covers the entire mesh. More room for one region means less elsewhere.</p><p>Both sides use the same material recipe, camera, lighting and <span id="triangles">149,702</span> triangles. Set both to 4K or both to 2K to isolate the UV change. Base color, tangent normal and occlusion / roughness / metal all move together. Choose <b>Previous 4K</b> to compare the original low mesh and its original static material instead.</p><p id="rebake" hidden>The new eye, tack, visor plates and shield are separate high-to-low bakes. Compare <b>No normal map</b> for the actual geometry with <b>Neutral clay</b> for the baked relief. On those pieces height measures the remaining high-to-low offset, not absolute depth.</p><p><b>Surface normal</b> shows the resolved direction in camera space. Colors can jump across islands in <b>Tangent normal</b> without a lighting seam. <b>Height ×3</b> shows the signed detail with extra contrast; it’s already baked into the normal. <b>Neutral clay</b> isolates shape and normals without color or AO.</p><p>The multiplier compares linear texel density on the triangle at the center, not a quality score. The UV grid marks 32-texel cells. Three 4K sets take ~768 MiB with RGBA8 mipmaps, or ~192 MiB at 2K. Matching A and B share the full set. The browser uses 8-bit data; downloadable normals are 16-bit.</p><p>Drag to orbit, shift-drag to pan, scroll or pinch to zoom. Double-click a surface to focus. Keys 1–7 select views; Space plays the tour, W toggles wipe and R resets.</p></dialog>
+<dialog id="assets"><button aria-label="Close" class="close">×</button><small>WHITE OAK &nbsp; / &nbsp; 4096 × 4096</small><h2>Material files</h2><p>The GLB pairs three UV sets with the matching materials. Select a variant in a compatible viewer. Automatic camera switching is part of this demo, not the GLB format. The editable Blender file uses keyed layouts: frames 6 and 7 show the eye and visor.</p><a download href="/WhiteOak-Variants.glb">Three variants · GLB <span>GLB ↓</span></a><a download href="/WhiteOak-Materials.zip">21 PNGs · ZIP <span>ZIP ↓</span></a><a download href="/WhiteOak-Loupe.blend">HP, LP and cage · Blender <span>BLEND ↓</span></a><a href="/repair.jpg" target="_blank" rel="noopener">Relief before and after <span>JPG ↗</span></a><a href="/comparison.jpg" target="_blank" rel="noopener">4K comparison <span>JPG ↗</span></a><a href="/manifest.json" target="_blank" rel="noopener">Bake record <span>JSON ↗</span></a></dialog>
+<script type="module" src="/viewer.js"></script></body></html>

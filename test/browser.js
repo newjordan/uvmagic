@@ -56,6 +56,11 @@ try {
   await expect('Hands');
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth),390);
   const zip = unzipSync(await (await page.request.get(`${url}uvmagic.zip`)).body());
+  assert.equal(await page.locator('a[href*="rider"]').count(), 0);
+  for (const name of Object.keys(zip)) {
+    assert.match(name, /^uvmagic\//);
+    assert.doesNotMatch(name, /(?:^|\/)(?:lab|artifacts|rider|film|\.git|\.env)(?:\/|$)|\.(?:glb|blend|bin|pem|key)$/i);
+  }
   for (const file of ['LICENSE','README.md','src/three.js','demo/main.js','test/fixture.js','package-lock.json']) {
     assert.ok(zip[`uvmagic/${file}`]?.length);
   }

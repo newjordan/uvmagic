@@ -104,3 +104,9 @@ dialog small{color:#64676b}
 @media(max-width:920px){.tagline{display:none}.presets button{padding:0 12px}.floater button{font-size:12px}.toolbar{left:12px;right:12px}.segmented button{padding:0 9px}.tools button{width:30px}aside{padding:20px;width:295px}}
 @media(max-width:760px){header{height:60px;padding:0 15px;gap:7px}header img{width:26px}h1{font-size:20px}.text span,.version,.hint{display:none}.text{padding:0 8px}.source{padding:0 12px;font-size:12px;height:34px}main{display:block;height:auto}.stage{height:clamp(480px,72svh,760px)}.toolbar{top:13px}.floater button{height:32px;gap:5px}.floater svg{width:16px}.presets{padding:5px;gap:1px}.presets button{padding:0 10px;height:37px}#play{width:34px;height:34px}.camera{bottom:16px}aside{width:100%;border-left:none;border-top:1px solid var(--line);padding:22px max(20px,calc(50% - 228px)) 36px}.preview{width:100%}#divider span{top:18%}}
 @media(max-width:375px){.presets button{padding:0 7px}.segmented button{padding:0 6px}.tools button{width:26px}.presets button[data-shot] i{display:none}}
+
+.study{background:#103b32;color:#fff1c8;white-space:nowrap}
+.study:hover{background:#225648}
+.study + #about{margin-left:0}
+@media(max-width:445px){header{gap:4px;padding-inline:8px}.study{font-size:11px}.source{padding:0 8px}.source i{display:none}}
+@media(max-width:366px){header img{display:none}}

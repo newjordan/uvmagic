@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>White Oak · UV Magic</title><meta name="theme-color" content="#061714">
+  <link rel="icon" href="../demo/mark.svg"><link rel="stylesheet" href="./style.css">
+</head><body>
+<canvas id="view" aria-label="Three dimensional equestrian sculpture and orbiting marble. Drag to orbit, scroll or pinch to zoom."></canvas>
+<div id="load" role="status">Casting the White Oak…</div>
+<main hidden>
+  <header><div><div class="over">UV MAGIC　 /　 TRIPO</div><h1>White Oak</h1><button id="save" title="Download the statue and all three UV layouts">Save GLB</button></div>
+  <button id="full" aria-label="Fullscreen" title="Fullscreen">⛶</button></header>
+  <aside><canvas id="atlas" width="188" height="188"></canvas><div class="readout"><small>ACTIVE UV　·　2K</small><strong></strong><span></span></div></aside>
+  <div class="bar"><nav>
+    <button id="tour" aria-pressed="false">▶ Tour</button><i></i>
+    <button data-shot="0">Monument</button><button data-shot="5">Knight</button><button data-shot="6">Sword</button><button data-shot="1">White oak</button><button data-shot="2">Helm</button><button data-shot="3">Brabant</button><button data-shot="4">Orbit</button><i></i>
+    <button id="pause" aria-pressed="false">Pause</button><button id="ride" aria-pressed="false">Ride</button><button id="compare" aria-pressed="false">Compare</button>
+  </nav><div class="hint">Drag to orbit　·　Scroll to zoom　·　Space for tour　·　H to hide</div></div>
+  <div id="cut" hidden><div>Full statue　↔　Adaptive</div><input type="range" aria-label="Split comparison" min="1" max="99" value="50"></div>
+</main>
+<script type="module" src="./main.js"></script>
+</body></html>

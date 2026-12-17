@@ -16,12 +16,15 @@
   ],
   "scripts": {
     "dev": "vite",
+    "dev:rider": "vite --mode rider",
+    "lab:native": "node lab/field/native.js",
     "build": "vite build",
     "preview": "vite preview",
     "source": "node scripts/archive.js",
     "test": "node --test test/*.test.js",
     "test:browser": "node test/browser.js",
     "lab": "node lab/run.js",
+    "lab:art": "node lab/atelier/bake.js && node lab/run.js --art",
     "lab:bench": "node lab/bench.js"
   },
   "peerDependencies": {
@@ -29,7 +32,8 @@
   },
   "devDependencies": {
     "@fontsource-variable/inter": "^5.2.5",
-    "fflate": "0.8.2",
+    "@napi-rs/canvas": "0.1.80",
+    "fflate": "0.8.4",
     "playwright": "1.60.0",
     "three": "0.180.0",
     "vite": "7.3.8"

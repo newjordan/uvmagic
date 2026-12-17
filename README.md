@@ -1,8 +1,8 @@
 # UV Magic
 
-**Private development · not published.** The [environment lab and field measurements](lab/README.md) cover camera-adaptive architecture, sculptures and trees in a separate local Wanderglass snapshot. Use `npm run lab` from this repository with the game installed. The lab is deliberately excluded from the standalone character demo archive.
+[![Checks](https://github.com/newjordan/uvmagic/actions/workflows/checks.yml/badge.svg)](https://github.com/newjordan/uvmagic/actions/workflows/checks.yml) · [MIT](LICENSE) · Three.js r180 · WebGL 2
 
-Camera-adaptive UV layouts for Three.js. MIT licensed. **Prototype · v0.1.0**
+**Camera-adaptive UV layouts for Three.js.** This is a research prototype, not a published npm package.
 
 A character can have a 2K full-body map and a second 2K map that spends most of its texels on the face. UV Magic measures which layout best resolves the surfaces visible to the camera. It swaps the **UV set and corresponding texture together**, without changing the mesh or triggering on a named shot.
 
@@ -20,6 +20,16 @@ npm run dev
 Open the printed URL. Press **1** for wide, **2** for head and **3** for a hand, or **Space** for a tour. Drag to orbit, right-drag to pan, scroll or pinch to dolly, **R** to reset. Choose **Compare** on a close-up and drag the divider over the eye grid or the printing on the glove. The left side always uses the static full-body layout. The inspector shows live scores, the winning map, visible area and a UV wireframe. Its menu also lets you lock a layout.
 
 The sample character, its three full-coverage 2048×2048 color maps and its UV sets are generated locally. The visor chart goes from 500×244 usable texels to 1524×756 in the head layout. The extra detail comes from rasterizing the same vector master at a higher density, **not** from magnifying a 2K texture. See [`demo/atlases.js`](demo/atlases.js) for the packing and [`demo/paint.js`](demo/paint.js) for the artwork.
+
+## What changes when you zoom in?
+
+| Camera | General map | Alternative map |
+| --- | --- | --- |
+| Wide | Balanced full-body coverage | No advantage once the subject is sharp |
+| Face | Visor: 500 × 244 texels | Head layout: 1524 × 756 texels |
+| Hand | General glove chart | More of the same 2K budget spent on the glove |
+
+The selector uses measurements, not the shot names. A higher score is **not** a percentage improvement in image quality. Compare under a fixed camera, and budget for overlapping textures during transitions.
 
 ## Use your own character
 
@@ -98,4 +108,11 @@ npm run preview          # serve the static build locally
 npm run source           # standalone uvmagic.zip
 ```
 
-Set `CHROMIUM_PATH` to override the browser binary. The browser test can use software WebGL. To contribute, include a reproducible camera path or fixture and a focused regression test. The project and procedural artwork are [MIT licensed](LICENSE). The demo uses Three.js (MIT) and Inter (SIL OFL 1.1); their licenses ship with the static build.
+Set `CHROMIUM_PATH` to override the browser binary. The browser test can use software WebGL. To contribute, include a reproducible camera path or fixture and a focused regression test. The code and procedural artwork are [MIT licensed](LICENSE). The Tripo models are separate private assets, not covered by the code license. The demo uses Three.js (MIT) and Inter (SIL OFL 1.1); their licenses ship with the static build.
+
+
+## Research and private inputs
+
+The separate `lab/` source in the [GitHub repository](https://github.com/newjordan/uvmagic) documents experiments with visible density, GPU time, and a native WebGL2 port. The lab requires separately supplied inputs. The default build and source ZIP contain only the procedural demo, library, and supporting files. The repository does not grant rights to other games or models.
+
+[Contribution guide](CONTRIBUTING.md) · [Security policy](SECURITY.md)

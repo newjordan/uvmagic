@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2K, up close · UV Magic Research</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css"></head>
+<body><header><div class="row wrap"><b><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h26v24H2z M2 3l16 8 10 16M2 27l16-16L28 3M2 3l8 16"/></svg> UV Magic <span> / &nbsp; Research</span></b><nav><a href="#motion">Motion</a><a href="#results">Results</a><a href="/results.json" download>Data ↓</a></nav></div></header>
+<main class="wrap">
+<div class="row hero"><div><small>03 &nbsp; / &nbsp; Camera-adaptive UVs</small><h1>2K, up close.</h1></div><p>Can a 2K map match the detail of a 4K texture? Compare the same geometry, camera and source pixels. Only the color map and UVs change.</p></div>
+<section aria-label="Comparison"><div id="subjects" class="row"></div>
+<div class="row tools"><div id="poses" class="group"><button data-p="wide">Wide</button><button data-p="approach">Approach</button><button data-p="blend">Fading</button><button data-p="close">Close</button></div>
+<div class="row"><div id="zoom" class="group"><button data-z="0">Fit</button><button data-z="1">1:1</button><button data-z="2">2×</button></div><button id="error" aria-pressed="false">Error ×8</button></div></div>
+<div id="plates" aria-live="polite"></div>
+<div class="row fine"><span id="hint">Drag any crop to pan all three.</span><span id="frame"></span></div>
+<div class="insight"><div><small>Mean absolute error</small><strong id="gain"></strong></div><p id="finding"></p></div></section>
+<section id="motion"><div class="row"><h2>Through the switch</h2><small>Fixed 60 Hz path</small></div>
+<div class="grid"><div><video controls muted playsinline loop aria-label="Adaptive camera flight"></video><p class="caption">Adaptive replay · 30 fps preview, not a recording of frame pacing.</p></div>
+<div class="trace"><div class="row"><b id="map"></b><span id="clock"></span></div>
+<svg viewBox="0 0 640 166" role="img" aria-label="Feature map weight over time and the two switch decisions" id="plot" preserveAspectRatio="none"></svg>
+<input id="scrub" type="range" aria-label="Camera path frame" min="0" value="0" step="1">
+<p id="stability"></p></div></div></section>
+<section id="results"><div class="row"><h2>Four close-ups</h2><small>Full foreground · 1080p</small></div>
+<div class="scroll"><table><thead><tr><th>Subject</th><th>Static MAE</th><th>Adaptive MAE</th><th>Lower error</th><th>Static PSNR</th><th>Adaptive PSNR</th><th>Pixels worse</th></tr></thead><tbody id="quality"></tbody></table></div>
+<p>MAE averages absolute RGB differences from 4K on a 0–255 scale. Lower is better. PSNR penalizes larger misses more heavily; higher is better. The shield improves on average but loses PSNR. Gold starts with very little error.</p></section>
+<section><div class="row"><h2>What a swap costs</h2><a id="raw" download>Frame data ↓</a></div>
+<p id="cost"></p><div class="scroll"><table><thead><tr><th>Path · GPU elapsed</th><th>Mean</th><th>Median</th><th>95th</th><th>Peak</th><th>Color map MiB</th></tr></thead><tbody id="timings"></tbody></table></div>
+<p id="memory"></p></section>
+<details id="method"><summary>Protocol &amp; limits</summary>
+<p id="device"></p>
+<p>Three existing Tripo masters, four camera paths. Gold is a second region on White Oak, not another independent model. Each path tests one pre-authored specialty layout against a full 2K layout. The selector never sees the path or a shot label. The views deliberately target the baked regions; these are not random-camera results.</p>
+<p>Unlit base color only. Identical triangles and mipmapped sRGB sampling, 4× anisotropy, no MSAA, lighting, tone mapping or game logic. All maps come from one decode of the 4096² original per model, saved losslessly. Static uses a Lanczos 2048² downsample. Adaptive can switch to a 1024² fallback plus whole, padded islands moved at native 4K density on one 2048² page. Matching source texels explains the near-zero error on the arch. A 4K reference is not ground truth for real-world detail.</p>
+<p>Metrics cover all pixels where the reference alpha is nonzero, not just the crop. Alpha masks must match, and static repeats must be byte-identical. “Pixels worse” compares per-pixel sums of absolute RGB errors. Error ×8 multiplies absolute channel differences by eight, clips to 255 and leaves the reference intact. Full PNGs are available from each panel.</p>
+<p>GPU elapsed queries enclose the update and draw, including probes, synchronous readback, texture uploads and any GPU idle time between commands. This is not pure shader time, wall-clock FPS or a full-game benchmark. Each mode starts warm with its initial map resident. Preload moves the second upload outside the timed path. The replay compares consecutive blend weights at identical camera poses, and simulates a hard cut at the first changed frame of each fade. Timing runs do not capture images.</p>
+<p>Storage estimates assume RGBA8 plus all mip levels; they exclude CPU copies, geometry shared by all modes, driver overhead and framebuffer storage. On-demand eviction frees the unused page after the fade. The 4K reference is not sampled by the adaptive shader. Results are specific to this GPU, these assets and this probe policy.</p></details>
+<footer class="row"><span>UV Magic &nbsp; / &nbsp; Local research</span><a href="#">Back to top ↑</a></footer>
+</main><script type="module" src="/view.js"></script></body></html>

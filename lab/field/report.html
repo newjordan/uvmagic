@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wanderglass · In-game UV test</title><style>
+*{box-sizing:border-box}body{background:#10191b;color:#ebf0ed;font:16px/1.52 system-ui,sans-serif;margin:auto;width:min(1200px,92%);font-variant-numeric:tabular-nums}header,nav,.labels{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid #415351;font-size:14px}a{color:#a2edd1}header b{letter-spacing:2px;color:#eac982}h1{font-size:clamp(34px,4.2vw,55px);line-height:1.06;letter-spacing:-.05em;margin:28px 0 12px}h2{letter-spacing:-.04em;margin:24px 0 5px}p{color:#c0ceca;margin:10px 0 18px;max-width:92ch}nav{justify-content:start;gap:6px}button{font:inherit;font-size:14px;border-radius:7px;background:#213131;color:#eee;border:1px solid #43504b;cursor:pointer;padding:9px 14px}button[aria-pressed=true]{background:#b4f6d6;color:#132520}#view{position:relative;aspect-ratio:16/9;overflow:hidden;--cut:50%;border-radius:8px;background:#213131}img{width:100%;display:block}#view img{position:absolute;inset:0}#before{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}#view:after{content:'';position:absolute;left:var(--cut);height:100%;border-left:2px solid white;box-shadow:0 0 5px black;pointer-events:none}input{margin:0;width:100%;accent-color:#a2edd1}.labels{font-size:14px;margin:12px 0}#data{margin:10px 0;padding:12px;background:#203334;color:#d6f8e7;border-radius:8px}table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;white-space:nowrap}td,th{padding:12px;border-bottom:1px solid #405352}td:first-child,th:first-child{text-align:left}tr.active{background:#223f38}small{color:#d7ba87}footer{padding:18px 0 40px;border-top:1px solid #405352}.scroll{overflow:auto}.crops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.crops canvas{width:100%;display:block;aspect-ratio:1.5;background:#000}.crops a{font-size:13px}.crops span{display:block;padding:6px 0}details{margin:18px 0}summary{cursor:pointer}
+</style></head><body>
+<header><b>WANDERGLASS / UV MAGIC</b><nav><a href="/">Play the test →</a> &nbsp; <a download href="/field-results.json">Raw frames ↓</a></nav></header>
+<h1>From the marble’s camera</h1><p id="intro"></p><nav id="choose"></nav>
+<div class="labels"><b>Static 2K</b><span>Adaptive 2K</span></div><div id="view"><img id="after" alt="Adaptive game frame"><img id="before" alt="Static game frame"></div><input type="range" min="0" max="100" value="50" aria-label="Static versus adaptive split">
+<div class="crops"></div><p id="data"></p>
+<h2>What changed in the game?</h2><p id="method">Lower error means closer to the 4K color reference. The chase row uses the actual player camera. The other four rows use inspection cameras inside the same game. GPU times compare complete render paths, not just the texture lookup.</p>
+<div class="scroll"><table><thead><tr><th>View</th><th>Static MAE</th><th>Adaptive MAE</th><th>Repeat drift</th><th>Mean GPU ms<br>Static → adaptive</th><th>Adaptive p95</th></tr></thead><tbody></tbody></table></div>
+<p id="finding">Gold’s change is smaller than the repeat drift. The dial lowers mean absolute error but loses PSNR, so some larger errors remain. The arch close-up is a best case, not a typical gameplay result.</p>
+<details open><summary>Protocol and limits</summary><p id="setup"></p><div id="protocol"><p>A keyboard-driven roll was recorded with normal physics and the chase camera. Timing replays 96 camera poses per path with simulation time held fixed, four alternating pairs, using WebGL elapsed queries. The selector sees the game depth buffer and the UV gradients, never the shot ID. The camera tracks are not independent gameplay sessions. The 4K maps were loaded only after timing.</p><p>Image scores are from one settled pose per path, with the chase pose frozen during a second W-key roll. One static repeat estimates drift from temporal rendering. Scores average absolute 8-bit RGB differences on visible subject pixels, not just the crop. Common 2K relief and lighting stay enabled; the reference changes only the color input. The first chase route past White Oak did not use its specialty layouts. The second test adds an atlas for the existing gate pier, deliberately in the player’s line of sight.</p><p>Five extra 2K mipmapped pages for three models cost about 106.7 MiB plus 1.14 MiB of UVs. This prototype preloads them outside the native HD cache, not within a single-page budget. Baseline and adaptive timing share resident resources. Readbacks and GPU waits are included; loading, simulation and presentation are not.</p></div></details><footer><a href="/">Open Wanderglass</a> · Choose <b>Roll to gate</b>, hold W and press V to compare.</footer>
+<script type="module">
+const $=q=>document.querySelector(q),r=await (await fetch('/field-results.json')).json();
+const labels=r.oak?{horse:'Horse',knight:'Knight',shield:'Oak shield',pair:'Horse & knight'}:{chase:'Chase · pier',dawn:'Gate · sun',shield:'White Oak',gold:'Gold globe',dial:'Solstice Dial'};
+const centers=r.oak?{horse:[985,405],knight:[946,525],shield:[940,495],pair:[861,605]}:{chase:[1410,284],dawn:[940,365],shield:[888,544],gold:[910,540],dial:[960,545]};
+const fmt=x=>x.toFixed(3),times=r.runs.reduce((n,t)=>n+t.base.count+t.adaptive.count,0);
+if(r.oak){
+  document.title='White Oak · UV Magic';
+  $('h1').textContent='White Oak, up close';
+  $('header a').textContent='Inspect in Wanderglass →';
+  $('#intro').textContent=`Same ${r.oak.triangles.toLocaleString('en-US')} triangles and materials, different color maps. Move the slider to compare. Click any detail in the frame to inspect it at 2× below, or open a full PNG.`;
+  $('#method').textContent='Each row compares the visible statue against the same view with 4K color. Lower mean absolute error (MAE) is better. GPU times cover the whole approach from the wide shot, not just the last frame.';
+  const names=['Full statue','Horse','Knight'];
+  $('#finding').textContent=`Camera cuts: ${r.cuts.map(e=>names[e.to]).join(' → ')}. The selector measures visible texel density, not the view name. It activates one detail page at a time after a crossfade, keeping the 2K base on untouched surfaces.`;
+  $('#protocol').innerHTML=`<p>Reworked GLB ${r.oak.hero.slice(0,12)} · day ${r.time}. The mesh, UV0 and re-encoded base, normal and metallic-roughness maps were checked against the handoff. All color inputs were prepared from the same uncompressed repaint. The 4K normal and 2K metallic-roughness maps are identical in all modes.</p>
+  <p>Four pairs of 96-frame camera moves per view, alternating static and adaptive order. Simulation time held fixed. GPU elapsed queries include the density probe and its waits, but not initial loading or presentation. The reference color texture was only loaded after timing. These are in-game inspection shots, not gameplay averages or measurements of the cost of upgrading the model.</p>
+  <p>Each view has one settled comparison. Error is averaged over all visible statue pixels in 8-bit RGB. Repeat drift compares two static renders. Both extra mipmapped 2K pages are preloaded: 42.7 MiB additional color storage plus ${(r.uvBytes/1048576).toFixed(2)} MiB of UVs. This is not a single 2K memory budget.</p>`;
+  if(r.oak.baked){
+    $('h1').textContent='White Oak · Cycles bake';
+    $('#protocol p').textContent=`Blender GLB ${r.oak.hero.slice(0,12)} · day ${r.time}. The three modes share the remeshed low poly, MikkTSpace tangents, and 4K normal and occlusion/roughness/metal maps. All three color layouts come from the same 4K paint. The browser uploads data maps at 8 bits per channel.`;
+    $('header nav').insertAdjacentHTML('beforeend',' &nbsp; <a href="/details.jpg">Cycles portraits</a> &nbsp; <a href="/WhiteOak.blend">Blender ↓</a>');
+  }
+  $('footer').innerHTML='<a href="/">Open White Oak</a> · 1 wide · 2 horse · 3 knight · 4 shield · 5 both · V compare';
+  $('#view').style.cursor='crosshair';
+}else $('#intro').textContent=`${r.distance.toFixed(1)} m rolled with W. A specialty atlas contributed on ${r.inPlaySpecial} of ${r.roll.length} sampled frames. The selector returned to the general layout as the marble passed the gate. Drag the divider or open the full PNGs below.`;
+$('#setup').textContent=`${r.gpu} · ${r.width} × ${r.height} · ${r.quality} · TAA on · ${times.toLocaleString('en-US')} measured frames · local game ${r.snapshot.slice(0,12)}. Same six-model overlay, shaders and materials across all captures except the color-map experiment.`;
+$('input').oninput=e=>$('#view').style.setProperty('--cut',e.target.value+'%');
+function show(t){const {id,quality:q}=t;
+for(const el of document.querySelectorAll('[data-id]')){el.classList.toggle('active',el.dataset.id===id);if(el.tagName==='BUTTON')el.ariaPressed=String(el.dataset.id===id);}
+const file=k=>`/field-${id}-${k}.png`;
+$('#before').src=file('static');$('#after').src=file('adaptive');
+$('#data').textContent=`${labels[id]} · ${q.pixels.toLocaleString('en-US')} measured pixels · `+(q.base-q.adaptive>q.drift?`${q.gain.toFixed(1)}% lower mean error`:'No clear gain above repeat drift')+` · mean GPU change ${t.delta.mean>=0?'+':''}${fmt(t.delta.mean)} ms`;
+$('.crops').replaceChildren();
+let [x,y]=centers[id];const draws=[];
+if(r.oak)$('#view').onclick=e=>{
+  const rect=$('#view').getBoundingClientRect();
+  x=Math.max(99,Math.min(r.width-99,Math.round((e.clientX-rect.left)*r.width/rect.width)));
+  y=Math.max(66,Math.min(r.height-66,Math.round((e.clientY-rect.top)*r.height/rect.height)));
+  draws.forEach(draw=>draw());
+};
+for(const [k,label] of [['static','Static 2K'],['adaptive','Adaptive 2K'],['reference','Reference 4K']]){
+const a=document.createElement('a');a.href=file(k);a.target='_blank';a.innerHTML=`<span>${label} ↗</span><canvas width="396" height="264"></canvas>`;$('.crops').append(a);
+const im=k==='static'?$('#before'):k==='adaptive'?$('#after'):new Image();
+if(k==='reference')im.src=a.href;
+const ctx=a.querySelector('canvas').getContext('2d'), w=r.oak?198:396,h=r.oak?132:264;
+ctx.imageSmoothingEnabled=!r.oak;
+const draw=()=>ctx.drawImage(im,x-w/2,y-h/2,w,h,0,0,396,264);
+im.decode().then(()=>{draws.push(draw);draw();}).catch(()=>{if(a.isConnected)a.textContent='Open PNG ↗';});
+}}
+for(const t of r.runs){const b=document.createElement('button');b.dataset.id=t.id;b.textContent=labels[t.id];b.onclick=()=>show(t);$('#choose').append(b);const q=t.quality;$('tbody').insertAdjacentHTML('beforeend',`<tr data-id="${t.id}"><td>${labels[t.id]}</td><td>${fmt(q.base)}</td><td>${fmt(q.adaptive)}</td><td>${fmt(q.drift)}</td><td>${fmt(t.base.mean)} → ${fmt(t.adaptive.mean)}</td><td>${fmt(t.adaptive.p95)} ms</td></tr>`);}show(r.runs[0]);
+</script></body></html>

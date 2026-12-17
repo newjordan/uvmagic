@@ -1,10 +1,13 @@
 import { environmentGLSL, uploadSurfaces, textureBytes } from '../src/environment.js';
 import { installCamera } from './camera.js';
+import { riderDetail } from './atelier/sheet.js';
 
 function classify(name = '') {
   if (!name) return 0;
   const id = name.split(':')[0];
-  if (id === 'ar_arc_triomphe') return 4;
+  if (window.uvArt && id === 'hm_marble_statue') return 5;
+  if (window.uvArt && id === 'mo_marble_giant') return 0;
+  if (id === 'ar_arc_triomphe') return window.uvArt ? 1 : 4;
   if (/^(pg_ur_ziggurat|pg_pharos|mo_desert_colossus|nt_rock_arch|nt_cairn|aw_forest_shrine)$/.test(id)) return 1;
   if (/marble|_statue$|^mo_(dragon_fountain|sun_dial|star_gate)$/.test(id)) return 2;
   if (/^tr_(oak|pine|snag)|^aw_hollow_log/.test(id)) return 3;
@@ -39,8 +42,13 @@ function adapt(name, vert, frag) {
       }
     `);
   } else if (name==='tripo') {
+    if (window.uvArt) frag = before(frag,'float trGlow = 0.0;',`
+      if (trHD && uTrW.w == 5.0 && ${right}) {
+        ${riderDetail(window.uvTiles)}
+      }
+    `);
     frag = before(frag,'trGlow = kGlow;',`
-      if (uTrW.w > 0.5 && ${right}) {
+      if (uTrW.w > 0.5 && uTrW.w < 5.0 && ${right}) {
         float layer = uTrW.w==4.0 ? 0.0 : uTrW.w-1.0;
         float density = trHD ? uvMagicDensity(tdx*uTr.z, tdy*uTr.z) : 0.0;
         float wood = max(1.0-smoothstep(0.18,0.68,kLeaf),1.0-smoothstep(-1.2,0.0,vWp.y-uTrO.y));

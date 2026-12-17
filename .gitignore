@@ -1,5 +1,26 @@
 node_modules/
 dist/
 artifacts/
+.angel/
+.studio/
 *.zip
 .DS_Store
+
+# Local Python bake tools
+__pycache__/
+lab/atelier/_*.so
+
+# Private source art, generated models and local presentations
+lab/art/
+rider/art/
+film/
+*.glb
+*.gltf
+*.blend*
+*.bin
+*.mp4
+*.exr
+.env
+.env.*
+*.pem
+*.key
