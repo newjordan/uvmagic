@@ -1,6 +1,6 @@
 # UV Magic
 
-[![Checks](https://github.com/newjordan/uvmagic/actions/workflows/checks.yml/badge.svg)](https://github.com/newjordan/uvmagic/actions/workflows/checks.yml) · [MIT](LICENSE) · Three.js r180 · WebGL 2
+[![Checks](https://github.com/newjordan/uvmagic/actions/workflows/checks.yml/badge.svg)](https://github.com/newjordan/uvmagic/actions/workflows/checks.yml) · [MITNC-1.0](LICENSE) · Three.js r180 · WebGL 2
 
 UV Magic changes a 3D model's texture based on what the camera can see.
 
@@ -150,7 +150,7 @@ npm run preview          # serve the static build locally
 npm run source           # standalone uvmagic.zip
 ```
 
-Set `CHROMIUM_PATH` to override the browser binary. The browser test can use software WebGL. If you contribute, include a camera path or test scene that shows the change, and a test for it. The code and procedural artwork are [MIT licensed](LICENSE). The Tripo models are separate private assets, not covered by the code license. Neither is the Wanderglass footage in `docs/`. The sculptures are Smithsonian Open Access scans, CC0. The demo uses Three.js (MIT) and Inter (SIL OFL 1.1); their licenses ship with the static build.
+Set `CHROMIUM_PATH` to override the browser binary. The browser test can use software WebGL. If you contribute, include a camera path or test scene that shows the change, and a test for it. The code and procedural artwork are licensed under [MITNC-1.0](LICENSE). The Tripo models are separate private assets, not covered by the code license. Neither is the Wanderglass footage in `docs/`. The sculptures are Smithsonian Open Access scans, CC0. The demo uses Three.js (MIT) and Inter (SIL OFL 1.1); their licenses ship with the static build.
 
 ## Research and private inputs
 
